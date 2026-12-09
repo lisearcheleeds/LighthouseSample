@@ -14,15 +14,15 @@ namespace SampleProduct.Core
     public sealed class ProductSceneManager : IProductSceneManager
     {
         readonly ISceneManager sceneManager;
-        readonly ILauncher launcher;
+        readonly IApplicationLauncher applicationLauncher;
 
         public bool IsTransition => sceneManager.IsTransition;
 
         [Inject]
-        public ProductSceneManager(ISceneManager sceneManager, ILauncher launcher)
+        public ProductSceneManager(ISceneManager sceneManager, IApplicationLauncher applicationLauncher)
         {
             this.sceneManager = sceneManager;
-            this.launcher = launcher;
+            this.applicationLauncher = applicationLauncher;
         }
 
         async UniTask IProductSceneManager.TransitionScene(
@@ -44,7 +44,7 @@ namespace SampleProduct.Core
 
                 // NOTE: The sample does not reboot.
                 // In a real project, it is recommended to reboot after displaying a dialog box and reporting errors.
-                // launcher.Reboot();
+                // applicationLauncher.Reboot().Forget();
             }
         }
 
@@ -61,10 +61,9 @@ namespace SampleProduct.Core
             catch (Exception e)
             {
                 Debug.LogError($"[ProductSceneManager] Unhandled exception during back transition. Rebooting.\n{e}");
-                launcher.Reboot();
+                // The calling scene is destroyed by the reboot, so do not wait for it here.
+                applicationLauncher.Reboot().Forget();
             }
         }
-
-        UniTask IProductSceneManager.PreReboot() => sceneManager.PreReboot();
     }
 }

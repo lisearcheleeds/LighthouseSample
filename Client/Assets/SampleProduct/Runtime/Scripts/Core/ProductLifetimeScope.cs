@@ -47,6 +47,7 @@ namespace SampleProduct.Core
                 builder.Register<SceneCameraManager>(Lifetime.Singleton).AsImplementedInterfaces();
 
                 builder.Register<DefaultSceneTransitionSequenceProvider>(Lifetime.Singleton).AsImplementedInterfaces();
+                builder.Register<ApplicationLauncher>(Lifetime.Singleton).AsImplementedInterfaces();
             }
 
             {
@@ -74,7 +75,7 @@ namespace SampleProduct.Core
 
             {
                 // SampleProduct
-                builder.Register<Launcher>(Lifetime.Singleton).AsImplementedInterfaces();
+                builder.Register<LaunchProcess>(Lifetime.Singleton).AsImplementedInterfaces();
 
                 {
                     // LightHouse Require
