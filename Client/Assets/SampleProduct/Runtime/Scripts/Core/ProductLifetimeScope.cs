@@ -52,7 +52,7 @@ namespace SampleProduct.Core
 
             {
                 // LightHouse.Extends
-                builder.Register<ExclusiveInputService>(Lifetime.Singleton).AsImplementedInterfaces();
+                builder.RegisterExclusiveInput();
 
                 builder.Register<LanguageService>(Lifetime.Singleton).AsImplementedInterfaces();
                 builder.RegisterInstance(supportedLanguageSettings);
