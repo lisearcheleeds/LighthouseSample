@@ -10,19 +10,21 @@ namespace SampleProduct.Core
     /// Wraps Lighthouse's SceneManager and catches unhandled transition exceptions.
     /// When an unexpected exception occurs, it logs the error and reboots the application
     /// rather than attempting partial recovery, which could leave the app in an inconsistent state.
+    /// Requests made during a transition are dropped here on purpose (see IgnoreDuringTransition),
+    /// because Lighthouse throws for them instead of dropping them silently.
     /// </summary>
     public sealed class ProductSceneManager : IProductSceneManager
     {
         readonly ISceneManager sceneManager;
-        readonly ILauncher launcher;
+        readonly IApplicationLauncher applicationLauncher;
 
         public bool IsTransition => sceneManager.IsTransition;
 
         [Inject]
-        public ProductSceneManager(ISceneManager sceneManager, ILauncher launcher)
+        public ProductSceneManager(ISceneManager sceneManager, IApplicationLauncher applicationLauncher)
         {
             this.sceneManager = sceneManager;
-            this.launcher = launcher;
+            this.applicationLauncher = applicationLauncher;
         }
 
         async UniTask IProductSceneManager.TransitionScene(
@@ -30,6 +32,11 @@ namespace SampleProduct.Core
             TransitionType transitionType,
             MainSceneId backMainSceneId)
         {
+            if (IgnoreDuringTransition(nameof(IProductSceneManager.TransitionScene)))
+            {
+                return;
+            }
+
             try
             {
                 await sceneManager.TransitionScene(nextTransitionData, transitionType, backMainSceneId);
@@ -44,12 +51,17 @@ namespace SampleProduct.Core
 
                 // NOTE: The sample does not reboot.
                 // In a real project, it is recommended to reboot after displaying a dialog box and reporting errors.
-                // launcher.Reboot();
+                // applicationLauncher.Reboot().Forget();
             }
         }
 
         async UniTask IProductSceneManager.BackScene(TransitionType transitionType)
         {
+            if (IgnoreDuringTransition(nameof(IProductSceneManager.BackScene)))
+            {
+                return;
+            }
+
             try
             {
                 await sceneManager.BackScene(transitionType);
@@ -61,10 +73,22 @@ namespace SampleProduct.Core
             catch (Exception e)
             {
                 Debug.LogError($"[ProductSceneManager] Unhandled exception during back transition. Rebooting.\n{e}");
-                launcher.Reboot();
+                // The calling scene is destroyed by the reboot, so do not wait for it here.
+                applicationLauncher.Reboot().Forget();
             }
         }
 
-        UniTask IProductSceneManager.PreReboot() => sceneManager.PreReboot();
+        // In this product a tap that arrives while a transition is running (for example, a double tap) is a normal
+        // user action, so it is dropped here instead of reaching SceneManager, which would throw and reboot on Back.
+        bool IgnoreDuringTransition(string requestName)
+        {
+            if (!sceneManager.IsTransition)
+            {
+                return false;
+            }
+
+            Debug.LogWarning($"[ProductSceneManager] {requestName} was requested during a scene transition and was ignored.");
+            return true;
+        }
     }
 }

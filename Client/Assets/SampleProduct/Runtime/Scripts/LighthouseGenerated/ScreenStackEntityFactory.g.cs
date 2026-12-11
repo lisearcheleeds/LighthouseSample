@@ -8,19 +8,6 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using LighthouseExtends.ScreenStack;
 using VContainer;
-using SampleProduct.View.Scene.MainScene.Home.RequireToolsDialog;
-using SampleProduct.View.Scene.MainScene.SampleTop.AnimationElement;
-using SampleProduct.View.Scene.MainScene.SampleTop.ButtonElement;
-using SampleProduct.View.Scene.MainScene.SampleTop.DialogElementDialog;
-using SampleProduct.View.Scene.MainScene.SampleTop.DialogSample1Dialog;
-using SampleProduct.View.Scene.MainScene.SampleTop.DialogSample2Dialog;
-using SampleProduct.View.Scene.MainScene.SampleTop.DialogSampleConfirmDialog;
-using SampleProduct.View.Scene.MainScene.SampleTop.InputLayerElement;
-using SampleProduct.View.Scene.MainScene.SampleTop.OverlayElement;
-using SampleProduct.View.Scene.MainScene.SampleTop.PopupElement;
-using SampleProduct.View.Scene.MainScene.SampleTop.TextViewElement;
-using SampleProduct.View.Scene.MainScene.SampleTop.TransitionAnimationElement;
-using SampleProduct.View.Scene.MainScene.SceneSample1.SceneTransitionDialog;
 
 namespace SampleProduct
 {
@@ -39,19 +26,19 @@ namespace SampleProduct
         {
             return data switch
             {
-                SceneTransitionData d => CreateScreenStackEntityAsync<SceneTransitionDialog, SceneTransitionData>("SceneTransitionDialog", d, ct),
-                TransitionAnimationElementData d => CreateScreenStackEntityAsync<TransitionAnimationElementOverlay, TransitionAnimationElementData>("TransitionAnimationElementOverlay", d, ct),
-                TextViewElementData d => CreateScreenStackEntityAsync<TextViewElementOverlay, TextViewElementData>("TextViewElementOverlay", d, ct),
-                PopupElementData d => CreateScreenStackEntityAsync<PopupElementPopup, PopupElementData>("PopupElementPopup", d, ct),
-                OverlayElementData d => CreateScreenStackEntityAsync<OverlayElementOverlay, OverlayElementData>("OverlayElementOverlay", d, ct),
-                InputLayerElementData d => CreateScreenStackEntityAsync<InputLayerElementOverlay, InputLayerElementData>("InputLayerElementOverlay", d, ct),
-                DialogSampleConfirmData d => CreateScreenStackEntityAsync<DialogSampleConfirmDialog, DialogSampleConfirmData>("DialogSampleConfirmDialog", d, ct),
-                DialogSample2Data d => CreateScreenStackEntityAsync<DialogSample2Dialog, DialogSample2Data>("DialogSample2Dialog", d, ct),
-                DialogSample1Data d => CreateScreenStackEntityAsync<DialogSample1Dialog, DialogSample1Data>("DialogSample1Dialog", d, ct),
-                DialogElementData d => CreateScreenStackEntityAsync<DialogElementDialog, DialogElementData>("DialogElementDialog", d, ct),
-                ButtonElementData d => CreateScreenStackEntityAsync<ButtonElementOverlay, ButtonElementData>("ButtonElementOverlay", d, ct),
-                AnimationElementData d => CreateScreenStackEntityAsync<AnimationElementOverlay, AnimationElementData>("AnimationElementOverlay", d, ct),
-                RequireToolsData d => CreateScreenStackEntityAsync<RequireToolsDialog, RequireToolsData>("RequireToolsDialog", d, ct),
+                global::SampleProduct.View.Scene.MainScene.SceneSample1.SceneTransitionDialog.SceneTransitionData d => CreateScreenStackEntityAsync<global::SampleProduct.View.Scene.MainScene.SceneSample1.SceneTransitionDialog.SceneTransitionDialog, global::SampleProduct.View.Scene.MainScene.SceneSample1.SceneTransitionDialog.SceneTransitionData>("SceneTransitionDialog", d, ct),
+                global::SampleProduct.View.Scene.MainScene.SampleTop.TransitionAnimationElement.TransitionAnimationElementData d => CreateScreenStackEntityAsync<global::SampleProduct.View.Scene.MainScene.SampleTop.TransitionAnimationElement.TransitionAnimationElementOverlay, global::SampleProduct.View.Scene.MainScene.SampleTop.TransitionAnimationElement.TransitionAnimationElementData>("TransitionAnimationElementOverlay", d, ct),
+                global::SampleProduct.View.Scene.MainScene.SampleTop.TextViewElement.TextViewElementData d => CreateScreenStackEntityAsync<global::SampleProduct.View.Scene.MainScene.SampleTop.TextViewElement.TextViewElementOverlay, global::SampleProduct.View.Scene.MainScene.SampleTop.TextViewElement.TextViewElementData>("TextViewElementOverlay", d, ct),
+                global::SampleProduct.View.Scene.MainScene.SampleTop.PopupElement.PopupElementData d => CreateScreenStackEntityAsync<global::SampleProduct.View.Scene.MainScene.SampleTop.PopupElement.PopupElementPopup, global::SampleProduct.View.Scene.MainScene.SampleTop.PopupElement.PopupElementData>("PopupElementPopup", d, ct),
+                global::SampleProduct.View.Scene.MainScene.SampleTop.OverlayElement.OverlayElementData d => CreateScreenStackEntityAsync<global::SampleProduct.View.Scene.MainScene.SampleTop.OverlayElement.OverlayElementOverlay, global::SampleProduct.View.Scene.MainScene.SampleTop.OverlayElement.OverlayElementData>("OverlayElementOverlay", d, ct),
+                global::SampleProduct.View.Scene.MainScene.SampleTop.InputLayerElement.InputLayerElementData d => CreateScreenStackEntityAsync<global::SampleProduct.View.Scene.MainScene.SampleTop.InputLayerElement.InputLayerElementOverlay, global::SampleProduct.View.Scene.MainScene.SampleTop.InputLayerElement.InputLayerElementData>("InputLayerElementOverlay", d, ct),
+                global::SampleProduct.View.Scene.MainScene.SampleTop.DialogSampleConfirmDialog.DialogSampleConfirmData d => CreateScreenStackEntityAsync<global::SampleProduct.View.Scene.MainScene.SampleTop.DialogSampleConfirmDialog.DialogSampleConfirmDialog, global::SampleProduct.View.Scene.MainScene.SampleTop.DialogSampleConfirmDialog.DialogSampleConfirmData>("DialogSampleConfirmDialog", d, ct),
+                global::SampleProduct.View.Scene.MainScene.SampleTop.DialogSample2Dialog.DialogSample2Data d => CreateScreenStackEntityAsync<global::SampleProduct.View.Scene.MainScene.SampleTop.DialogSample2Dialog.DialogSample2Dialog, global::SampleProduct.View.Scene.MainScene.SampleTop.DialogSample2Dialog.DialogSample2Data>("DialogSample2Dialog", d, ct),
+                global::SampleProduct.View.Scene.MainScene.SampleTop.DialogSample1Dialog.DialogSample1Data d => CreateScreenStackEntityAsync<global::SampleProduct.View.Scene.MainScene.SampleTop.DialogSample1Dialog.DialogSample1Dialog, global::SampleProduct.View.Scene.MainScene.SampleTop.DialogSample1Dialog.DialogSample1Data>("DialogSample1Dialog", d, ct),
+                global::SampleProduct.View.Scene.MainScene.SampleTop.DialogElementDialog.DialogElementData d => CreateScreenStackEntityAsync<global::SampleProduct.View.Scene.MainScene.SampleTop.DialogElementDialog.DialogElementDialog, global::SampleProduct.View.Scene.MainScene.SampleTop.DialogElementDialog.DialogElementData>("DialogElementDialog", d, ct),
+                global::SampleProduct.View.Scene.MainScene.SampleTop.ButtonElement.ButtonElementData d => CreateScreenStackEntityAsync<global::SampleProduct.View.Scene.MainScene.SampleTop.ButtonElement.ButtonElementOverlay, global::SampleProduct.View.Scene.MainScene.SampleTop.ButtonElement.ButtonElementData>("ButtonElementOverlay", d, ct),
+                global::SampleProduct.View.Scene.MainScene.SampleTop.AnimationElement.AnimationElementData d => CreateScreenStackEntityAsync<global::SampleProduct.View.Scene.MainScene.SampleTop.AnimationElement.AnimationElementOverlay, global::SampleProduct.View.Scene.MainScene.SampleTop.AnimationElement.AnimationElementData>("AnimationElementOverlay", d, ct),
+                global::SampleProduct.View.Scene.MainScene.Home.RequireToolsDialog.RequireToolsData d => CreateScreenStackEntityAsync<global::SampleProduct.View.Scene.MainScene.Home.RequireToolsDialog.RequireToolsDialog, global::SampleProduct.View.Scene.MainScene.Home.RequireToolsDialog.RequireToolsData>("RequireToolsDialog", d, ct),
                 _ => throw new ArgumentOutOfRangeException(nameof(data), data.GetType().FullName, "Unknown screenStack data type")
             };
         }

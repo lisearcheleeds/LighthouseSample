@@ -17,7 +17,7 @@
       "url": "https://package.openupm.com"
     },
     "com.lisearcheleeds.lighthouse": {
-      "version": "https://github.com/lisearcheleeds/Lighthouse.git?path=Client/Assets/Lighthouse",
+      "version": "https://github.com/lisearcheleeds/Lighthouse.git?path=Client/Assets/Lighthouse#v1.1.0",
       "depth": 0,
       "source": "git",
       "dependencies": {
@@ -25,51 +25,51 @@
         "jp.hadashikick.vcontainer": "1.17.0",
         "com.unity.render-pipelines.universal": "17.0.0"
       },
-      "hash": "7f7670467b985437d7e3090f99e54876ff0cb572"
+      "hash": "2e3eb017c7b4db9030e7bf2164bdc7556edafc6c"
     },
     "com.lisearcheleeds.lighthouse-extends.addressable": {
-      "version": "https://github.com/lisearcheleeds/Lighthouse.git?path=Client/Assets/LighthouseExtends/Addressable",
+      "version": "https://github.com/lisearcheleeds/Lighthouse.git?path=Client/Assets/LighthouseExtends/Addressable#v1.1.0",
       "depth": 0,
       "source": "git",
       "dependencies": {
         "com.cysharp.unitask": "2.5.10",
         "com.unity.addressables": "2.9.1"
       },
-      "hash": "7f7670467b985437d7e3090f99e54876ff0cb572"
+      "hash": "2e3eb017c7b4db9030e7bf2164bdc7556edafc6c"
     },
     "com.lisearcheleeds.lighthouse-extends.animation": {
-      "version": "https://github.com/lisearcheleeds/Lighthouse.git?path=Client/Assets/LighthouseExtends/Animation",
+      "version": "https://github.com/lisearcheleeds/Lighthouse.git?path=Client/Assets/LighthouseExtends/Animation#v1.1.0",
       "depth": 0,
       "source": "git",
       "dependencies": {
         "com.cysharp.unitask": "2.5.10"
       },
-      "hash": "7f7670467b985437d7e3090f99e54876ff0cb572"
+      "hash": "2e3eb017c7b4db9030e7bf2164bdc7556edafc6c"
     },
     "com.lisearcheleeds.lighthouse-extends.font": {
-      "version": "https://github.com/lisearcheleeds/Lighthouse.git?path=Client/Assets/LighthouseExtends/Font",
+      "version": "https://github.com/lisearcheleeds/Lighthouse.git?path=Client/Assets/LighthouseExtends/Font#v1.1.0",
       "depth": 0,
       "source": "git",
       "dependencies": {
-        "com.lisearcheleeds.lighthouse-extends.language": "1.0.0",
+        "com.lisearcheleeds.lighthouse-extends.language": "1.1.0",
         "com.cysharp.r3": "1.3.0",
         "com.cysharp.unitask": "2.5.10",
         "jp.hadashikick.vcontainer": "1.17.0"
       },
-      "hash": "7f7670467b985437d7e3090f99e54876ff0cb572"
+      "hash": "2e3eb017c7b4db9030e7bf2164bdc7556edafc6c"
     },
     "com.lisearcheleeds.lighthouse-extends.inputlayer": {
-      "version": "https://github.com/lisearcheleeds/Lighthouse.git?path=Client/Assets/LighthouseExtends/InputLayer",
+      "version": "https://github.com/lisearcheleeds/Lighthouse.git?path=Client/Assets/LighthouseExtends/InputLayer#v1.1.0",
       "depth": 0,
       "source": "git",
       "dependencies": {
         "com.unity.inputsystem": "1.17.0",
         "jp.hadashikick.vcontainer": "1.17.0"
       },
-      "hash": "7f7670467b985437d7e3090f99e54876ff0cb572"
+      "hash": "2e3eb017c7b4db9030e7bf2164bdc7556edafc6c"
     },
     "com.lisearcheleeds.lighthouse-extends.language": {
-      "version": "https://github.com/lisearcheleeds/Lighthouse.git?path=Client/Assets/LighthouseExtends/Language",
+      "version": "https://github.com/lisearcheleeds/Lighthouse.git?path=Client/Assets/LighthouseExtends/Language#v1.1.0",
       "depth": 0,
       "source": "git",
       "dependencies": {
@@ -77,52 +77,52 @@
         "com.cysharp.unitask": "2.5.10",
         "jp.hadashikick.vcontainer": "1.17.0"
       },
-      "hash": "7f7670467b985437d7e3090f99e54876ff0cb572"
+      "hash": "2e3eb017c7b4db9030e7bf2164bdc7556edafc6c"
     },
     "com.lisearcheleeds.lighthouse-extends.screenstack": {
-      "version": "https://github.com/lisearcheleeds/Lighthouse.git?path=Client/Assets/LighthouseExtends/ScreenStack",
+      "version": "https://github.com/lisearcheleeds/Lighthouse.git?path=Client/Assets/LighthouseExtends/ScreenStack#v1.1.0",
       "depth": 0,
       "source": "git",
       "dependencies": {
-        "com.lisearcheleeds.lighthouse": "1.0.0",
-        "com.lisearcheleeds.lighthouse-extends.uicomponent": "1.0.0",
+        "com.lisearcheleeds.lighthouse": "1.1.0",
+        "com.lisearcheleeds.lighthouse-extends.uicomponent": "1.1.0",
         "com.cysharp.unitask": "2.5.10",
         "jp.hadashikick.vcontainer": "1.17.0"
       },
-      "hash": "7f7670467b985437d7e3090f99e54876ff0cb572"
+      "hash": "2e3eb017c7b4db9030e7bf2164bdc7556edafc6c"
     },
     "com.lisearcheleeds.lighthouse-extends.textmeshpro": {
-      "version": "https://github.com/lisearcheleeds/Lighthouse.git?path=Client/Assets/LighthouseExtends/TextMeshPro",
+      "version": "https://github.com/lisearcheleeds/Lighthouse.git?path=Client/Assets/LighthouseExtends/TextMeshPro#v1.1.0",
       "depth": 0,
       "source": "git",
       "dependencies": {
-        "com.lisearcheleeds.lighthouse-extends.font": "1.0.0",
-        "com.lisearcheleeds.lighthouse-extends.texttable": "1.0.0",
+        "com.lisearcheleeds.lighthouse-extends.font": "1.1.0",
+        "com.lisearcheleeds.lighthouse-extends.texttable": "1.1.0",
         "com.cysharp.r3": "1.3.0"
       },
-      "hash": "7f7670467b985437d7e3090f99e54876ff0cb572"
+      "hash": "2e3eb017c7b4db9030e7bf2164bdc7556edafc6c"
     },
     "com.lisearcheleeds.lighthouse-extends.texttable": {
-      "version": "https://github.com/lisearcheleeds/Lighthouse.git?path=Client/Assets/LighthouseExtends/TextTable",
+      "version": "https://github.com/lisearcheleeds/Lighthouse.git?path=Client/Assets/LighthouseExtends/TextTable#v1.1.0",
       "depth": 0,
       "source": "git",
       "dependencies": {
-        "com.lisearcheleeds.lighthouse-extends.language": "1.0.0",
+        "com.lisearcheleeds.lighthouse-extends.language": "1.1.0",
         "com.cysharp.r3": "1.3.0",
         "com.cysharp.unitask": "2.5.10",
         "jp.hadashikick.vcontainer": "1.17.0"
       },
-      "hash": "7f7670467b985437d7e3090f99e54876ff0cb572"
+      "hash": "2e3eb017c7b4db9030e7bf2164bdc7556edafc6c"
     },
     "com.lisearcheleeds.lighthouse-extends.uicomponent": {
-      "version": "https://github.com/lisearcheleeds/Lighthouse.git?path=Client/Assets/LighthouseExtends/UIComponent",
+      "version": "https://github.com/lisearcheleeds/Lighthouse.git?path=Client/Assets/LighthouseExtends/UIComponent#v1.1.0",
       "depth": 0,
       "source": "git",
       "dependencies": {
-        "com.lisearcheleeds.lighthouse": "1.0.0",
+        "com.lisearcheleeds.lighthouse": "1.1.0",
         "jp.hadashikick.vcontainer": "1.17.0"
       },
-      "hash": "7f7670467b985437d7e3090f99e54876ff0cb572"
+      "hash": "2e3eb017c7b4db9030e7bf2164bdc7556edafc6c"
     },
     "com.unity.addressables": {
       "version": "2.9.1",
