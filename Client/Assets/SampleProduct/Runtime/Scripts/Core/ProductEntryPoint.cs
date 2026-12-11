@@ -32,7 +32,7 @@ namespace SampleProduct.Core
 
         readonly ProductLifetimeScope productLifetimeScope;
         readonly ProductLifetimeScopeSettings productLifetimeScopeSettings;
-        readonly ILauncher launcher;
+        readonly IApplicationLauncher applicationLauncher;
         readonly IMainSceneManager mainSceneManager;
         readonly IModuleSceneManager moduleSceneManager;
         readonly ILanguageService languageService;
@@ -45,7 +45,7 @@ namespace SampleProduct.Core
         public ProductEntryPoint(
             ProductLifetimeScope productLifetimeScope,
             ProductLifetimeScopeSettings productLifetimeScopeSettings,
-            ILauncher launcher,
+            IApplicationLauncher applicationLauncher,
             IMainSceneManager mainSceneManager,
             IModuleSceneManager moduleSceneManager,
             ILanguageService languageService,
@@ -54,7 +54,7 @@ namespace SampleProduct.Core
         {
             this.productLifetimeScope = productLifetimeScope;
             this.productLifetimeScopeSettings = productLifetimeScopeSettings;
-            this.launcher = launcher;
+            this.applicationLauncher = applicationLauncher;
             this.mainSceneManager = mainSceneManager;
             this.moduleSceneManager = moduleSceneManager;
             this.languageService = languageService;
@@ -72,7 +72,7 @@ namespace SampleProduct.Core
             preloadScope = assetManager.CreateScope();
             await preloadScope.LoadAsync<GameObject>(PreloadAddresses, cancellation);
 
-            await launcher.Launch();
+            await applicationLauncher.Launch(cancellation);
         }
 
         public void Dispose()
