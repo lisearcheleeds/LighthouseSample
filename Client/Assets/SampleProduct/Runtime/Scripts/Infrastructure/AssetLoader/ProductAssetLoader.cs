@@ -1,23 +1,23 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using LighthouseExtends.Font;
 using LighthouseExtends.TextTable;
 using UnityEngine;
-using VContainer;
-
-#if UNITY_WEBGL && !UNITY_EDITOR
-using System.Linq;
 using UnityEngine.Networking;
-#endif
+using VContainer;
 
 namespace SampleProduct.Infrastructure.AssetLoader
 {
     public sealed class ProductAssetLoader : ITextTableLoader
     {
         const string TsvSubFolder = "TextTables";
+
+        // The names of all tables: a folder in StreamingAssets cannot be listed on Android and WebGL. Add the name of every new table to it.
+        const string DomainListFileName = "TextTableDomains.txt";
 
         readonly IFontService fontService;
 
@@ -27,108 +27,43 @@ namespace SampleProduct.Infrastructure.AssetLoader
             this.fontService = fontService;
         }
 
-#if UNITY_WEBGL && !UNITY_EDITOR
         async UniTask<IReadOnlyDictionary<string, string>> ITextTableLoader.LoadAsync(string languageCode, CancellationToken cancellationToken)
         {
             var result = new Dictionary<string, string>();
-            var folderUrl = $"{Application.streamingAssetsPath}/{TsvSubFolder}";
-
-            // Load domain list to enumerate TSV files (Directory.GetFiles is unavailable on WebGL)
-            var manifestUrl = $"{folderUrl}/TextTableDomains.txt";
-            string manifestContent;
-            using (var request = UnityWebRequest.Get(manifestUrl))
-            {
-                await request.SendWebRequest().ToUniTask(cancellationToken: cancellationToken);
-                if (request.result != UnityWebRequest.Result.Success)
-                {
-                    Debug.LogError($"[TextTable] Failed to load manifest: '{manifestUrl}'\n{request.error}");
-                    return result;
-                }
-                manifestContent = request.downloadHandler.text;
-            }
-
-            var domains = manifestContent.Split('\n')
+            var domainList = await ReadFile(DomainListFileName, cancellationToken);
+            var fileNames = (domainList ?? string.Empty)
+                .Split('\n')
                 .Select(line => line.Trim())
-                .Where(line => !string.IsNullOrEmpty(line))
+                .Where(domain => domain.Length != 0)
+                .Select(domain => $"{domain}.{languageCode}.tsv")
                 .ToArray();
+            var contents = await UniTask.WhenAll(fileNames.Select(fileName => ReadFile(fileName, cancellationToken)));
 
-            var tasks = domains.Select(domain => FetchTsvAsync($"{folderUrl}/{domain}.{languageCode}.tsv", cancellationToken));
-            var contents = await UniTask.WhenAll(tasks);
-
-            for (var i = 0; i < domains.Length; i++)
+            for (var i = 0; i < fileNames.Length; i++)
             {
                 if (contents[i] == null)
                 {
                     continue;
                 }
 
-                var fileName = $"{domains[i]}.{languageCode}.tsv";
                 try
                 {
-                    ParseTsv(contents[i], fileName, languageCode, result);
+                    ParseTsv(contents[i], fileNames[i], languageCode, result);
                 }
                 catch (Exception e)
                 {
-                    Debug.LogError($"[TextTable] Failed to parse TSV file: '{fileName}'\n{e}");
+                    Debug.LogError($"[TextTable] Failed to parse TSV file: '{fileNames[i]}'\n{e}");
                 }
             }
 
             if (result.Count == 0)
             {
-                Debug.LogWarning($"[TextTable] No entries loaded for language '{languageCode}'. Folder: '{folderUrl}'");
+                Debug.LogWarning($"[TextTable] No entries loaded for language '{languageCode}'.");
             }
 
             PrewarmFontAtlas(languageCode, result);
             return result;
         }
-#else
-        UniTask<IReadOnlyDictionary<string, string>> ITextTableLoader.LoadAsync(string languageCode, CancellationToken cancellationToken)
-        {
-            var result = new Dictionary<string, string>();
-            var folderPath = Path.Combine(Application.streamingAssetsPath, TsvSubFolder);
-
-            if (!Directory.Exists(folderPath))
-            {
-                Debug.LogError($"[TextTable] TSV folder not found: '{folderPath}'");
-                return UniTask.FromResult<IReadOnlyDictionary<string, string>>(result);
-            }
-
-            foreach (var filePath in Directory.GetFiles(folderPath, "*.tsv"))
-            {
-                // Expected filename format: {domain}.{language}.tsv (e.g., "SceneHome.ja.tsv")
-                var fileNameWithoutExt = Path.GetFileNameWithoutExtension(filePath);
-                var dotIndex = fileNameWithoutExt.LastIndexOf('.');
-                if (dotIndex < 0)
-                {
-                    continue;
-                }
-
-                var language = fileNameWithoutExt.Substring(dotIndex + 1);
-                if (language != languageCode)
-                {
-                    continue;
-                }
-
-                try
-                {
-                    var content = File.ReadAllText(filePath);
-                    ParseTsv(content, fileNameWithoutExt, languageCode, result);
-                }
-                catch (Exception e)
-                {
-                    Debug.LogError($"[TextTable] Failed to load TSV file: '{filePath}'\n{e}");
-                }
-            }
-
-            if (result.Count == 0)
-            {
-                Debug.LogWarning($"[TextTable] No entries loaded for language '{languageCode}'. Folder: '{folderPath}'");
-            }
-
-            PrewarmFontAtlas(languageCode, result);
-            return UniTask.FromResult<IReadOnlyDictionary<string, string>>(result);
-        }
-#endif
 
         void PrewarmFontAtlas(string languageCode, IReadOnlyDictionary<string, string> table)
         {
@@ -154,14 +89,28 @@ namespace SampleProduct.Infrastructure.AssetLoader
             fontAsset.TryAddCharacters(uniqueChars.ToString());
         }
 
-#if UNITY_WEBGL && !UNITY_EDITOR
-        static async UniTask<string> FetchTsvAsync(string url, CancellationToken cancellationToken)
+        // Logs an error and returns null when the file cannot be read.
+        static async UniTask<string> ReadFile(string fileName, CancellationToken cancellationToken)
         {
-            using var request = UnityWebRequest.Get(url);
-            await request.SendWebRequest().ToUniTask(cancellationToken: cancellationToken);
-            return request.result == UnityWebRequest.Result.Success ? request.downloadHandler.text : null;
+            var path = $"{Application.streamingAssetsPath}/{TsvSubFolder}/{fileName}";
+            try
+            {
+                // On Android and WebGL the path is a URL, which only UnityWebRequest can read.
+                if (!path.Contains("://"))
+                {
+                    return File.ReadAllText(path);
+                }
+
+                using var request = UnityWebRequest.Get(path);
+                await request.SendWebRequest().ToUniTask(cancellationToken: cancellationToken);
+                return request.downloadHandler.text;
+            }
+            catch (Exception e) when (e is not OperationCanceledException)
+            {
+                Debug.LogError($"[TextTable] Failed to load '{path}'\n{e}");
+                return null;
+            }
         }
-#endif
 
         static void ParseTsv(string content, string assetName, string languageCode, Dictionary<string, string> table)
         {

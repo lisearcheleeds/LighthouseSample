@@ -48,16 +48,16 @@ namespace SampleProduct.View.Scene.MainScene.SampleTop
             return new DefaultSceneInputLayer(inputActions, () => sampleTopPresenter.TryClickBackButton());
         }
 
-        protected override UniTask OnSetup()
+        protected override async UniTask OnSetup()
         {
+            await base.OnSetup();
             sampleTopPresenter.Setup();
-            return UniTask.CompletedTask;
         }
 
-        protected override UniTask OnEnter(SampleTopTransitionData transitionData, ISceneTransitionContext context, CancellationToken cancelToken)
+        protected override async UniTask OnEnter(SampleTopTransitionData transitionData, ISceneTransitionContext context, CancellationToken cancelToken)
         {
+            await base.OnEnter(transitionData, context, cancelToken);
             sampleTopPresenter.OnEnter(transitionData.TargetTabType);
-            return base.OnEnter(transitionData, context, cancelToken);
         }
 
         protected override void OnCompleteInAnimation(ISceneTransitionContext context)
@@ -65,10 +65,11 @@ namespace SampleProduct.View.Scene.MainScene.SampleTop
             sampleTopPresenter.OnCompleteInAnimation();
         }
 
-        protected override UniTask OnLeave(ISceneTransitionContext context, CancellationToken cancelToken)
+        // The history keeps the transition data. BackScene enters this scene with them, and opens the same tab again.
+        public override UniTask SaveSceneState(CancellationToken cancelToken)
         {
             TransitionData.SetTargetTabType(sampleTopPresenter.CurrentTabType);
-            return base.OnLeave(context, cancelToken);
+            return UniTask.CompletedTask;
         }
     }
 }

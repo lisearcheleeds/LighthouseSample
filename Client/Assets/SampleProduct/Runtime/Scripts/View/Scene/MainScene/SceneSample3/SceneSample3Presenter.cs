@@ -3,6 +3,7 @@ using LighthouseExtends.TextTable;
 using SampleProduct.Core;
 using SampleProduct.View.Scene.ModuleScene.Background;
 using SampleProduct.View.Scene.ModuleScene.GlobalHeader;
+using UnityEngine;
 using VContainer;
 
 namespace SampleProduct.View.Scene.MainScene.SceneSample3
@@ -41,6 +42,11 @@ namespace SampleProduct.View.Scene.MainScene.SceneSample3
         void ISceneSample3Presenter.ApplyChoiceData(int choiceData)
         {
             sceneSample3View.ApplyChoiceData(choiceData);
+        }
+
+        void ISceneSample3Presenter.ApplyChoiceSprite(Sprite sprite)
+        {
+            sceneSample3View.ApplyChoiceSprite(sprite);
         }
 
         bool ISceneSample3Presenter.TryClickBackButton() => sceneSample3View.TryClickBackButton();

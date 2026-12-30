@@ -21,6 +21,9 @@ namespace SampleProduct.View.Scene.MainScene.Splash
             UniTask.Void(async () =>
             {
                 await UniTask.Delay(1500);
+
+                // The next transition can start only after the one to this scene.
+                await UniTask.WaitWhile(() => sceneManager.IsTransition);
                 await sceneManager.TransitionScene(new TitleScene.TitleTransitionData(), TransitionType.Exclusive);
             });
         }

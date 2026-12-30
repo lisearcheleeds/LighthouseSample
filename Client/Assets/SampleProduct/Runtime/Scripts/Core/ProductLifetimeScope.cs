@@ -1,3 +1,4 @@
+using Lighthouse.Input;
 using Lighthouse.Scene;
 using Lighthouse.Scene.SceneCamera;
 using LighthouseExtends.Addressable;
@@ -15,7 +16,6 @@ using SampleProduct.View.Scene.ModuleScene.Background;
 using SampleProduct.View.Scene.ModuleScene.GlobalHeader;
 using SampleProduct.View.Scene.ModuleScene.Overlay;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using VContainer;
 using VContainer.Unity;
 
@@ -84,8 +84,13 @@ namespace SampleProduct.Core
 
                     var inputActions = new InputActions();
                     builder.RegisterInstance(inputActions);
-                    builder.RegisterInstance(inputActions.asset).As<InputActionAsset>();
-                    builder.Register<InputLayerController>(Lifetime.Singleton).AsImplementedInterfaces();
+                    builder.RegisterDisposeCallback(_ => inputActions.Dispose());
+                    builder.Register<IInputLayerController>(container =>
+                    {
+                        // The layers receive no input while it is blocked, for example during a scene transition.
+                        var inputBlocker = container.Resolve<IInputBlocker>();
+                        return new InputLayerController(inputActions.asset, () => inputBlocker.IsBlocked);
+                    }, Lifetime.Singleton);
                 }
 
                 builder.Register<AssetManager>(Lifetime.Singleton).AsImplementedInterfaces();

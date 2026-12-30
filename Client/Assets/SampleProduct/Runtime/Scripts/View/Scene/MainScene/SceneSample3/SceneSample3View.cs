@@ -5,6 +5,7 @@ using LighthouseExtends.TextTable;
 using LighthouseExtends.UIComponent.Button;
 using SampleProduct.Extensions;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace SampleProduct.View.Scene.MainScene.SceneSample3
 {
@@ -12,6 +13,7 @@ namespace SampleProduct.View.Scene.MainScene.SceneSample3
     {
         [SerializeField] LHButton backSceneButton;
         [SerializeField] LHTextMeshPro choiceDataText;
+        [SerializeField] Image choiceImage;
 
         IDisposable ISceneSample3View.SubscribeBackSceneButtonClick(Action action) => backSceneButton.SubscribeOnClick(action);
         bool ISceneSample3View.TryClickBackButton() => LHButtonHitChecker.TryClick(backSceneButton);
@@ -20,6 +22,11 @@ namespace SampleProduct.View.Scene.MainScene.SceneSample3
         {
             var param = new Dictionary<string, object>() { { "choiceData", choiceData } };
             choiceDataText.SetTextData(new TextData("SceneSample3ChoiceData", param));
+        }
+
+        void ISceneSample3View.ApplyChoiceSprite(Sprite sprite)
+        {
+            choiceImage.sprite = sprite;
         }
     }
 }

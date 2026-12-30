@@ -10,8 +10,7 @@ namespace SampleProduct.Core
     /// Wraps Lighthouse's SceneManager and catches unhandled transition exceptions.
     /// When an unexpected exception occurs, it logs the error and reboots the application
     /// rather than attempting partial recovery, which could leave the app in an inconsistent state.
-    /// Requests made during a transition are dropped here on purpose (see IgnoreDuringTransition),
-    /// because Lighthouse throws for them instead of dropping them silently.
+    /// Requests that Lighthouse refuses, for example during another transition, are dropped here on purpose.
     /// </summary>
     public sealed class ProductSceneManager : IProductSceneManager
     {
@@ -27,68 +26,39 @@ namespace SampleProduct.Core
             this.applicationLauncher = applicationLauncher;
         }
 
-        async UniTask IProductSceneManager.TransitionScene(
+        UniTask IProductSceneManager.TransitionScene(
             TransitionDataBase nextTransitionData,
             TransitionType transitionType,
             MainSceneId backMainSceneId)
         {
-            if (IgnoreDuringTransition(nameof(IProductSceneManager.TransitionScene)))
-            {
-                return;
-            }
-
-            try
-            {
-                await sceneManager.TransitionScene(nextTransitionData, transitionType, backMainSceneId);
-            }
-            catch (OperationCanceledException)
-            {
-                throw;
-            }
-            catch (Exception e)
-            {
-                Debug.LogError($"[ProductSceneManager] Unhandled exception during transition. Rebooting.\n{e}");
-
-                // NOTE: The sample does not reboot.
-                // In a real project, it is recommended to reboot after displaying a dialog box and reporting errors.
-                // applicationLauncher.Reboot().Forget();
-            }
+            return Run(() => sceneManager.TransitionScene(nextTransitionData, transitionType, backMainSceneId));
         }
 
-        async UniTask IProductSceneManager.BackScene(TransitionType transitionType)
+        UniTask IProductSceneManager.BackScene(TransitionType transitionType)
         {
-            if (IgnoreDuringTransition(nameof(IProductSceneManager.BackScene)))
-            {
-                return;
-            }
+            return Run(() => sceneManager.BackScene(transitionType));
+        }
 
+        async UniTask Run(Func<UniTask> transition)
+        {
             try
             {
-                await sceneManager.BackScene(transitionType);
+                await transition();
             }
-            catch (OperationCanceledException)
+            catch (LHSceneTransitionRefusedException e)
             {
-                throw;
+                // Nothing has changed. In this product, a tap that arrives while a transition is running (for example, a double tap)
+                // is a normal user action.
+                Debug.LogWarning($"[ProductSceneManager] The request was ignored. {e.Message}");
             }
-            catch (Exception e)
+            catch (Exception e) when (e is not OperationCanceledException)
             {
-                Debug.LogError($"[ProductSceneManager] Unhandled exception during back transition. Rebooting.\n{e}");
+                // A real product shows a dialog and reports the error before the reboot.
+                Debug.LogError($"[ProductSceneManager] Unhandled exception during a transition. Rebooting.\n{e}");
+
                 // The calling scene is destroyed by the reboot, so do not wait for it here.
                 applicationLauncher.Reboot().Forget();
             }
-        }
-
-        // In this product a tap that arrives while a transition is running (for example, a double tap) is a normal
-        // user action, so it is dropped here instead of reaching SceneManager, which would throw and reboot on Back.
-        bool IgnoreDuringTransition(string requestName)
-        {
-            if (!sceneManager.IsTransition)
-            {
-                return false;
-            }
-
-            Debug.LogWarning($"[ProductSceneManager] {requestName} was requested during a scene transition and was ignored.");
-            return true;
         }
     }
 }

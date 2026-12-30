@@ -1,3 +1,4 @@
+using System.Linq;
 using Cysharp.Threading.Tasks;
 using Lighthouse.Scene;
 using LighthouseExtends.TextTable;
@@ -18,9 +19,10 @@ namespace SampleProduct.View.Scene.ModuleScene.GlobalHeader
             globalHeaderView.SetText(textValue);
         }
 
+        // A header that stays on screen is not animated.
         public override void ResetInAnimation(ISceneTransitionContext context)
         {
-            if (context != null && context.TransitionType == TransitionType.Cross)
+            if (!context.SceneTransitionDiff.ActivateSceneModuleIds.Contains(ModuleSceneId))
             {
                 return;
             }
@@ -30,7 +32,7 @@ namespace SampleProduct.View.Scene.ModuleScene.GlobalHeader
 
         protected override async UniTask InAnimation(ISceneTransitionContext context)
         {
-            if (context != null && context.TransitionType == TransitionType.Cross)
+            if (!context.SceneTransitionDiff.ActivateSceneModuleIds.Contains(ModuleSceneId))
             {
                 return;
             }
@@ -40,7 +42,7 @@ namespace SampleProduct.View.Scene.ModuleScene.GlobalHeader
 
         protected override async UniTask OutAnimation(ISceneTransitionContext context)
         {
-            if (context != null && context.TransitionType == TransitionType.Cross)
+            if (!context.SceneTransitionDiff.DeactivateSceneModuleIds.Contains(ModuleSceneId))
             {
                 return;
             }

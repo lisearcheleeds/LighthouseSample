@@ -65,7 +65,9 @@ namespace SampleProduct.View.Base
             if (layer != null && actionMap != null)
             {
                 inputLayer = layer;
-                inputLayerController.PushLayer(inputLayer, actionMap);
+
+                // Above the layer of the scene, also when the dialog is restored while the scene is still being entered.
+                inputLayerController.PushLayer(inputLayer, actionMap, 1);
             }
 
             return UniTask.CompletedTask;

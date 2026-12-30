@@ -29,16 +29,16 @@ namespace SampleProduct.View.Scene.MainScene.Home
 
         protected override IInputLayer CreateInputLayer(InputActions inputActions) => new DefaultSceneInputLayer(inputActions, null);
 
-        protected override UniTask OnSetup()
+        protected override async UniTask OnSetup()
         {
+            await base.OnSetup();
             homePresenter.Setup();
-            return UniTask.CompletedTask;
         }
 
-        protected override UniTask OnEnter(HomeTransitionData transitionData, ISceneTransitionContext context, CancellationToken cancelToken)
+        protected override async UniTask OnEnter(HomeTransitionData transitionData, ISceneTransitionContext context, CancellationToken cancelToken)
         {
+            await base.OnEnter(transitionData, context, cancelToken);
             homePresenter.OnEnter();
-            return UniTask.CompletedTask;
         }
     }
 }

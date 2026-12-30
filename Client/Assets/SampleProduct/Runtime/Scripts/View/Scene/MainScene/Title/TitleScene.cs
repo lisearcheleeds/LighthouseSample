@@ -23,10 +23,10 @@ namespace SampleProduct.View.Scene.MainScene.Title
             this.titlePresenter = titlePresenter;
         }
 
-        protected override UniTask OnSetup()
+        protected override async UniTask OnSetup()
         {
+            await base.OnSetup();
             titlePresenter.Setup();
-            return UniTask.CompletedTask;
         }
     }
 }

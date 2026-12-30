@@ -57,12 +57,12 @@ namespace SampleProduct.View.Scene.MainScene.Home
 
         void OnClickGuideButton()
         {
-            Application.OpenURL("https://github.com/lisearcheleeds/LighthouseFramework/");
+            Application.OpenURL("https://github.com/lisearcheleeds/Lighthouse");
         }
 
         void OnClickGithubButton()
         {
-            Application.OpenURL("https://github.com/lisearcheleeds/LighthouseFramework/");
+            Application.OpenURL("https://github.com/lisearcheleeds/Lighthouse");
         }
 
         void OnClickSnsButton()
