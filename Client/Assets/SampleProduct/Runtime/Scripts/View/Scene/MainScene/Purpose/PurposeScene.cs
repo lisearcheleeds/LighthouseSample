@@ -32,16 +32,16 @@ namespace SampleProduct.View.Scene.MainScene.Purpose
             return new DefaultSceneInputLayer(inputActions, () => purposePresenter.TryClickBackButton());
         }
 
-        protected override UniTask OnSetup()
+        protected override async UniTask OnSetup()
         {
+            await base.OnSetup();
             purposePresenter.Setup();
-            return UniTask.CompletedTask;
         }
 
-        protected override UniTask OnEnter(PurposeTransitionData transitionData, ISceneTransitionContext context, CancellationToken cancelToken)
+        protected override async UniTask OnEnter(PurposeTransitionData transitionData, ISceneTransitionContext context, CancellationToken cancelToken)
         {
+            await base.OnEnter(transitionData, context, cancelToken);
             purposePresenter.OnEnter();
-            return UniTask.CompletedTask;
         }
     }
 }

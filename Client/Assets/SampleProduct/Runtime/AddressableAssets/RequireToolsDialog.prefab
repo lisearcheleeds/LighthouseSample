@@ -1081,7 +1081,7 @@ MonoBehaviour:
     Copyright
     (c) 2026 Lise
 
-    https://github.com/lisearcheleeds/LighthouseFramework
+    https://github.com/lisearcheleeds/Lighthouse
 
     MIT
     License
@@ -1111,11 +1111,11 @@ MonoBehaviour:
     License
 
 
-    ### UniRx
+    ### UniTask
 
-    Copyright (c) 2018 Yoshifumi Kawai / neuecc
+    Copyright (c) 2019 Yoshifumi Kawai / Cysharp, Inc.
 
-    https://github.com/neuecc/UniRx
+    https://github.com/Cysharp/UniTask
 
     MIT
     License'

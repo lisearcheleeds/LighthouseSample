@@ -1,73 +1,42 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using LighthouseExtends.Addressable;
 using LighthouseExtends.ScreenStack;
 using UnityEngine;
 using VContainer;
-using VContainer.Unity;
 
 namespace SampleProduct.Infrastructure.AssetLoader
 {
-    public sealed class ProductScreenStackInstanceFactory : IProductScreenStackInstanceFactory, IDisposable
+    public sealed class ProductScreenStackInstanceFactory : IScreenStackInstanceFactory
     {
-        readonly IObjectResolver objectResolver;
         readonly IAssetManager assetManager;
-        readonly Dictionary<IScreenStackData, IAssetScope> scopes = new();
 
         [Inject]
-        public ProductScreenStackInstanceFactory(IObjectResolver objectResolver, IAssetManager assetManager)
+        public ProductScreenStackInstanceFactory(IAssetManager assetManager)
         {
-            this.objectResolver = objectResolver;
             this.assetManager = assetManager;
         }
 
-        async UniTask<TScreenStack> IScreenStackInstanceFactory.CreateScreenStackInstance<TScreenStack>(string screenStackAddress, IScreenStackData screenStackData, CancellationToken ct)
+        async UniTask<TScreenStack> IScreenStackInstanceFactory.CreateScreenStackInstance<TScreenStack>(
+            string screenStackAddress, IScreenStackData data, CancellationToken ct)
         {
-            var scope = assetManager.CreateScope();
+            var assetScope = assetManager.CreateScope();
             try
             {
-                var prefabHandle = await scope.LoadAsync<GameObject>(screenStackAddress, ct);
-                var gameObject = objectResolver.Instantiate(prefabHandle.Asset);
-                var instance = gameObject.GetComponents<MonoBehaviour>().OfType<TScreenStack>().First();
+                var prefab = await assetScope.LoadAsync<GameObject>(screenStackAddress, ct);
 
-                // If the same IScreenStackData instance is opened twice without closing,
-                // the previous scope is overwritten and leaked. This relies on the framework
-                // preventing duplicate opens for the same data instance.
-                scopes[screenStackData] = scope;
-                return instance;
+                // ScreenStackEntityFactory injects the dependencies, so a plain Instantiate is enough.
+                var instance = Object.Instantiate(prefab.Asset);
+
+                // The Prefab is released when the dialog is destroyed.
+                assetScope.AddTo(instance.GetCancellationTokenOnDestroy());
+                return instance.GetComponent<TScreenStack>();
             }
             catch
             {
-                scope.Dispose();
+                assetScope.Dispose();
                 throw;
             }
         }
-
-        void IProductScreenStackInstanceFactory.DisposeScope(IScreenStackData data)
-        {
-            if (scopes.TryGetValue(data, out var scope))
-            {
-                scope.Dispose();
-                scopes.Remove(data);
-            }
-        }
-
-        public void DisposeAllScopes()
-        {
-            foreach (var scope in scopes.Values)
-            {
-                scope.Dispose();
-            }
-            scopes.Clear();
-        }
-
-        public void Dispose()
-        {
-            DisposeAllScopes();
-        }
-
     }
 }

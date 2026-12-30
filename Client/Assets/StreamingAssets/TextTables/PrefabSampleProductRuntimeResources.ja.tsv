@@ -13,7 +13,7 @@ OverlayElementOverlay1	オーバーレイはオーバーレイという機能が
 PopupElementPopup1	ポップアップはポップアップという機能があるわけではなく、ScreenStack機能を利用した表現の1つです。\nベースとなる画面の特定の位置をフォーカスしたり小さなウィンドウを出すのに便利です。
 RequireToolsDialog	クレジット
 RequireToolsDialog1	クレジット
-RequireToolsDialog2	## Lighthouse Architecture Framework\nDeveloped by Lise (https://twitter.com/archeleeds)\n\nCopyright (c) 2026 Lise\nhttps://github.com/lisearcheleeds/LighthouseFramework\nMIT License\n\n\n## Third-Party Licenses\n### VContainer\nCopyright (c) 2020 hadashiA\nhttps://github.com/hadashiA/VContainer\nMIT License\n\n### R3\nCopyright (c) 2024 Cysharp, Inc.\nhttps://github.com/Cysharp/R3\nMIT License\n\n### UniRx\nCopyright (c) 2018 Yoshifumi Kawai / neuecc\nhttps://github.com/neuecc/UniRx\nMIT License
+RequireToolsDialog2	## Lighthouse Architecture Framework\nDeveloped by Lise (https://twitter.com/archeleeds)\n\nCopyright (c) 2026 Lise\nhttps://github.com/lisearcheleeds/Lighthouse\nMIT License\n\n\n## Third-Party Licenses\n### VContainer\nCopyright (c) 2020 hadashiA\nhttps://github.com/hadashiA/VContainer\nMIT License\n\n### R3\nCopyright (c) 2024 Cysharp, Inc.\nhttps://github.com/Cysharp/R3\nMIT License\n\n### UniTask\nCopyright (c) 2019 Yoshifumi Kawai / Cysharp, Inc.\nhttps://github.com/Cysharp/UniTask\nMIT License
 SceneTransitionDialog1	ダイアログが開いている状態で TransitionScene を使用すると、BackScene でそのシーンに戻った時にダイアログが自動的にリジュームされます。\nもちろん、あなたがダイアログの状態を制御することもできます。
 SceneTransitionDialog2	Transition Scene
 SceneTransitionDialog3	閉じてからTransition Scene

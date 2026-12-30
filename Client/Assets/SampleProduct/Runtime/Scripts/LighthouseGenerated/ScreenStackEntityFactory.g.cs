@@ -16,6 +16,7 @@ namespace SampleProduct
         readonly IObjectResolver objectResolver;
         readonly IScreenStackInstanceFactory screenStackInstanceFactory;
 
+        [Inject]
         public ScreenStackEntityFactory(IObjectResolver objectResolver, IScreenStackInstanceFactory screenStackInstanceFactory)
         {
             this.objectResolver = objectResolver;

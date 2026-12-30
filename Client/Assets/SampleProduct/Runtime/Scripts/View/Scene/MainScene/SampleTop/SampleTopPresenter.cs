@@ -183,7 +183,7 @@ namespace SampleProduct.View.Scene.MainScene.SampleTop
 
         void OnClickOpenGitHub()
         {
-            Application.OpenURL("https://github.com/lisearcheleeds/LighthouseFramework/");
+            Application.OpenURL("https://github.com/lisearcheleeds/Lighthouse");
         }
 
         void OnClickSceneSample1()

@@ -12,16 +12,11 @@ namespace SampleProduct.View.Scene.ModuleScene.ScreenStack
 
         protected override void Configure(IContainerBuilder builder)
         {
-            builder.RegisterEntryPoint<ScreenStackEntryPoint>();
-            builder.RegisterComponent(this.ScreenStackModuleSceneBase);
-            builder.RegisterComponent(this.ScreenStackCanvasController).AsImplementedInterfaces();
+            // Registers the scene, the Canvas controller and the services of ScreenStack.
+            base.Configure(builder);
 
-            builder.Register<ScreenStackModule>(Lifetime.Singleton).AsImplementedInterfaces();
-            builder.Register<ProductScreenStackManager>(Lifetime.Singleton).AsImplementedInterfaces();
             builder.Register<ProductScreenStackInstanceFactory>(Lifetime.Singleton).AsImplementedInterfaces();
-
             builder.Register<ScreenStackEntityFactory>(Lifetime.Singleton).AsImplementedInterfaces();
-
             builder.RegisterComponentInNewPrefab(screenStackBackgroundInputBlockerPrefab, Lifetime.Singleton).AsImplementedInterfaces();
         }
     }

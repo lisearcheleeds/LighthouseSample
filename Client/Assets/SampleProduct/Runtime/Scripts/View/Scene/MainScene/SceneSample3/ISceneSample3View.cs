@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 
 namespace SampleProduct.View.Scene.MainScene.SceneSample3
 {
@@ -8,5 +9,6 @@ namespace SampleProduct.View.Scene.MainScene.SceneSample3
         bool TryClickBackButton();
 
         void ApplyChoiceData(int choiceData);
+        void ApplyChoiceSprite(Sprite sprite);
     }
 }
